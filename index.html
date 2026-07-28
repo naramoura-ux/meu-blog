@@ -1,90 +1,125 @@
- <!DOCTYPE html>
-
-
+<!DOCTYPE html>
 <html lang="pt-br">
 
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Blog</title>
-
+    <title>Blog de Maquiagem - Nara Moura</title>
     <style>
-
-        header{
-
-            background-color:  #5AFF47;
-
-            color: #5A0092;
-
-            text-align: center;
-
-            max-width: 800px;
-
-            margin: 0 auto;
-
-            padding: 16px;
-
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
         }
 
-        main{
-
-            background-color: #5A0092;
-
-            color: #5AFF47;
-
+        header {
+            background-color: #003366; /* Azul Escuro (Cor Secundária) */
+            color: #ffffff; /* Texto branco para dar bom contraste */
+            text-align: center;
             max-width: 800px;
-
             margin: 0 auto;
-
             padding: 16px;
+            border-bottom: 4px solid #87ceeb; /* Detalhe em Azul Claro */
+        }
 
-           }
+        main {
+            background-color: #e0f2fe; /* Azul Claro (Cor Principal) */
+            color: #1a1a1a;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
 
-            img{
+        article {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background-color: #ffffff;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
 
-               width: 80px;
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
 
-               height: 80px;
+        .artigo-autor {
+            font-weight: bold;
+            color: #003366;
+            margin: 4px 0;
+        }
 
-            }
+        button {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 6px 12px;
+            border-radius: 16px;
+            cursor: pointer;
+            margin-right: 8px;
+            transition: background-color 0.2s;
+        }
 
+        button:hover {
+            background-color: #e2e2e2;
+        }
     </style>
-
 </head>
 
-
 <body>
-
     <header>
-
-header>
-
-        <h1>Joryverso Otaku</h1>
-
-        <p>Vou compartilhar conhecimentos sobre tecnologia e programação</p>
-
+        <h1>Universo da Make</h1>
+        <p>Vou compartilhar sobre truques, tutoriais e as melhores dicas de maquiagem!</p>
     </header>
-
-
     <main>
-
-        <img src="Joryverso.png" alt="Logotipo circular estilizado em roxo e verde neon do Joryverso Otaku, mostrando o perfil de um personagem de anime com fones de ouvido olhando para uma tela de computador com linhas de circuitos integrados e programação.">
-
-        <h2>Bem-Vindos ao Joryverso Otaku!</h2>
-
-        <p>Por: Márjory Dal'Lin</p>
-
-        <p>Fala, galera! Sejam muito bem-vindos ao meu espaço!</p>
-
-
-<p>Fala, galera! Sejam muito bem-vindos ao meu espaço! Todos me chamam de Jory, e criei o Joryverso — com essa vibe icônica em roxo e verde — para ser o nosso ponto de encontro oficial para falar sobre animes de um jeito leve, sincero e sem enrolação. Por aqui, vou soltar as melhores indicações, comentar os lançamentos da temporada e falar a real sobre o que vale ou não a pena assistir, então fiquem à vontade para debater nos comentários e me contar logo de cara: qual é o anime favorito da vida de vocês? 🌌✨</p>
-
+        <article>
+            <img src="imagem-blog.png"
+                alt="Pinceis de maquiagem e paleta de sombras organizados sobre uma mesa.">
+            <div>
+                <h2>Preparação de Pele Perfeita para Iniciantes</h2>
+                <p class="artigo-autor">Por: Nara Aline Souza de Moura</p>
+                <p>Boas-vindas ao meu novo blog! Aqui vou compartilhar sobre os passos essenciais para hidratar a pele e conseguir um acabamento natural e duradouro na sua make do dia a dia.</p>
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
+        <article>
+            <img src="imagem-blog.png"
+                alt="Batom vermelho e delineador ao lado de um espelho de maquiagem.">
+            <div>
+                <h2>Como Fazer o Delineado Gatinho Sem Mistério</h2>
+                <p class="artigo-autor">Por: Nara Aline Souza de Moura</p>
+                <p>Neste post, separei 3 técnicas infalíveis usando fita adesiva e pincel chanfrado para acertar o traço do delineado de primeira, sem borrativas!</p>
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
     </main>
 
+    <script>
+        const botoes = document.querySelectorAll("button");
+
+        botoes.forEach(function (botao) {
+            let curtiu = false;
+            botao.addEventListener("click", botaoClicado);
+            function botaoClicado() {
+                console.log("fui clicado");
+                let texto = botao.querySelector("span");
+                if (curtiu === false){
+                    texto.textContent++;
+                    curtiu = true;
+                } else{
+                    texto.textContent--;
+                    curtiu = false;
+                }
+            }
+        });
+    </script>
 </body>
 
-                
+</html>
